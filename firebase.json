@@ -9,9 +9,16 @@
     ],
     "source": "functions"
   },
-  "storage": {
-    "rules": "storage.rules"
-  },
+  "storage": [
+    {
+      "bucket": "files.invoice.encelerate.com",
+      "rules": "storage.rules"
+    },
+    {
+      "bucket": "encelerate-sys.appspot.com",
+      "rules": "storage.rules"
+    }
+  ],
   "hosting": {
     "public": "build",
     "ignore": [
