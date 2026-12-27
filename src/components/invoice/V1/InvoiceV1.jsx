@@ -6,8 +6,8 @@ import {faCheckCircle, faTimes, faEdit, faTrash, faPlus} from '@fortawesome/free
 
 import {Link, useNavigate, useParams} from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import ReactMde from 'react-mde';
-import 'react-mde/lib/styles/css/react-mde-all.css';
+import MDEditor, {commands} from '@uiw/react-md-editor/nohighlight';
+import '@uiw/react-md-editor/markdown-editor.css';
 import QRCode from 'qrcode.react'
 
 import {actions, useDispatch, useShallowSelector} from '../../../redux';
@@ -714,9 +714,12 @@ const NumberDisplay = ({editing, formatter, number, changeNumber}) => {
     return formatter(number);
 };
 
+// preview with the same renderer as the saved and printed remarks
+const editorComponents = {preview: (source) => <ReactMarkdown source={source} />};
+const editorModes = [commands.codeEdit, commands.codePreview];
+
 const Remarks = ({editable, value, saveValue}) => {
     const [markdown, setMarkdown] = useState(value);
-    const [selectedTab, setSelectedTab] = useState('write');
     const [editing, setEditing] = useState(false);
     const cancelEdit = () => {
         setMarkdown(value);
@@ -751,13 +754,15 @@ const Remarks = ({editable, value, saveValue}) => {
                 </div>
             )}
             {editing ? (
-                <ReactMde
-                    value={markdown}
-                    onChange={setMarkdown}
-                    selectedTab={selectedTab}
-                    onTabChange={setSelectedTab}
-                    generateMarkdownPreview={(markdown) => Promise.resolve(<ReactMarkdown source={markdown} />)}
-                />
+                <div data-color-mode='light'>
+                    <MDEditor
+                        value={markdown}
+                        onChange={(text = '') => setMarkdown(text)}
+                        preview='edit'
+                        extraCommands={editorModes}
+                        components={editorComponents}
+                    />
+                </div>
             ) : (
                 <ReactMarkdown source={markdown} />
             )}

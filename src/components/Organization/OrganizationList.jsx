@@ -2,8 +2,6 @@ import React from 'react';
 import {useShallowSelector, actions, useDispatch} from '../../redux';
 import {Link, useNavigate} from 'react-router-dom';
 
-import 'react-dropzone-uploader/dist/styles.css';
-
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 
 const OrganizationList = () => {

@@ -1,11 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {useShallowSelector, actions, useDispatch} from '../../redux';
 import {v4 as uuidV4} from 'uuid';
 import useFirebase from '../../firebase';
 import * as yup from 'yup';
 
-import 'react-dropzone-uploader/dist/styles.css';
-import Dropzone from 'react-dropzone-uploader';
+import {useDropzone} from 'react-dropzone';
 
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 import {Button} from 'react-bootstrap';
@@ -44,11 +43,9 @@ const OrganizationDisplay = () => {
     const [editing, setEditing] = useState(false);
     const [uuid, setUuid] = useState(organizationId ? organizationId : uuidV4());
     const [logoFile, setLogoFile] = useState(null);
-    const logoImg = organizationData.logoUrl
-        ? organizationData.logoUrl
-        : logoFile && logoFile.meta
-        ? logoFile.meta.previewUrl
-        : null;
+    const logoPreview = useMemo(() => logoFile && URL.createObjectURL(logoFile), [logoFile]);
+    useEffect(() => () => logoPreview && URL.revokeObjectURL(logoPreview), [logoPreview]);
+    const logoImg = organizationData.logoUrl || logoPreview;
     const editable =
         !organizationId || (organizationDataSnapshot && organizationDataSnapshot.superadmins.includes(session.email));
     useEffect(() => {
@@ -59,13 +56,12 @@ const OrganizationDisplay = () => {
     const doImageUpload = () =>
         new Promise((resolve, reject) => {
             if (!logoFile) return;
-            const {file, meta} = logoFile;
             const filename = `logo/${uuid}/${new Date()
                 .getTime()
                 .toString()
-                .slice(3)}.${meta.type.split('/')[1]}`;
+                .slice(3)}.${logoFile.type.split('/')[1]}`;
             const storage = firebase.storage.child(filename);
-            const uploadTask = storage.put(file);
+            const uploadTask = storage.put(logoFile);
             uploadTask.on(
                 'state_changed',
                 () => {},
@@ -170,7 +166,7 @@ const OrganizationDisplay = () => {
                                                 disabled={
                                                     (organizationDataSnapshot &&
                                                         organizationDataSnapshot === organizationData) ||
-                                                    !(organizationData.logoUrl || (logoFile && logoFile.meta))
+                                                    !(organizationData.logoUrl || logoFile)
                                                 }
                                                 className='btn btn-outline-primary'
                                                 onClick={submitOrganization}
@@ -179,7 +175,7 @@ const OrganizationDisplay = () => {
                                             </Nav.Link>
                                         ) : (
                                             <Nav.Link
-                                                disabled={!(logoFile && logoFile.meta)}
+                                                disabled={!logoFile}
                                                 className='btn btn-outline-primary'
                                                 onClick={submitOrganization}
                                             >
@@ -234,6 +230,40 @@ const OrganizationDisplay = () => {
     );
 };
 
+const logoTypes = {'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg']};
+
+const LogoDropzone = ({onFile}) => {
+    const {getRootProps, getInputProps, isDragReject, fileRejections} = useDropzone({
+        accept: logoTypes,
+        maxSize: 1024 * 150,
+        multiple: false,
+        onDropAccepted: ([file]) => onFile(file)
+    });
+    return (
+        <>
+            <div
+                {...getRootProps({
+                    className: `overflow-hidden d-flex flex-column align-items-center justify-content-center rounded text-primary dz ${
+                        isDragReject ? 'border-danger' : ''
+                    }`
+                })}
+            >
+                <input {...getInputProps()} />
+                <p className='font-weight-bold mb-0'>
+                    Drop your logo file here or
+                    <span className='btn btn-sm btn-primary ml-3'>Select file</span>
+                </p>
+                <p className='mb-0'>
+                    Accepted files: <code>.jpeg, .jpg, .png</code>
+                </p>
+            </div>
+            {fileRejections.length > 0 && (
+                <p className='text-danger mb-0'>Please choose a single .png or .jpg file of at most 150 KB.</p>
+            )}
+        </>
+    );
+};
+
 const OrganizationDataEditor = ({logoImg, setLogoFile, organizationData, setOrganizationData}) => {
     const {name, detail} = organizationData;
     const changeOrganizationName = e => {
@@ -275,33 +305,7 @@ const OrganizationDataEditor = ({logoImg, setLogoFile, organizationData, setOrga
                     </Button>
                 </div>
             ) : (
-                <Dropzone
-                    multiple={false}
-                    canRemove={false}
-                    classNames={{
-                        dropzone: 'overflow-hidden d-flex flex-column rounded dz',
-                        inputLabel:
-                            'overflow-hidden d-flex flex-column h-100 text-primary align-items-center justify-content-center',
-                        dropzoneReject: 'border-danger'
-                    }}
-                    maxSizeBytes={1024 * 150}
-                    maxFiles={1}
-                    accept='.png, .jpg, .jpeg'
-                    inputContent={
-                        <>
-                            <p className='font-weight-bold mb-0'>
-                                Drop your logo file here or
-                                <span className='btn btn-sm btn-primary ml-3'>Select file</span>
-                            </p>
-                            <p className='mb-0'>
-                                Accepted files: <code>.jpeg, .jpg, .png</code>
-                            </p>
-                        </>
-                    }
-                    onChangeStatus={f => {
-                        f.meta.status === 'done' && setLogoFile(f);
-                    }}
-                />
+                <LogoDropzone onFile={setLogoFile} />
             )}
             <h3 className='h3 mb-1 mt-2'>Company Name</h3>
             <input className='form-control' value={name} onChange={changeOrganizationName} />

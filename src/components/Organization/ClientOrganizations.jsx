@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 
 import * as yup from 'yup';
-import 'react-dropzone-uploader/dist/styles.css';
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faEdit, faTrash, faCheckCircle, faTimes, faSpinner} from '@fortawesome/free-solid-svg-icons';

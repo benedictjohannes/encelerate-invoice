@@ -45,6 +45,7 @@ $grid-gutter-width: 24px;
 .dz {
     height: 80px;
     border: 2px groove $primary;
+    cursor: pointer;
 }
 img.previewLogoH {
     max-width: calc(100% - 3rem);
