@@ -4,11 +4,11 @@ import {Container, Row, Col, Button, Nav} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCheckCircle, faTimes, faEdit, faTrash, faPlus} from '@fortawesome/free-solid-svg-icons';
 
-import {Link, useNavigate, useParams} from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
+import {Link, useNavigate, useParams} from 'react-router';
+import Markdown from '../../Markdown';
 import MDEditor, {commands} from '@uiw/react-md-editor/nohighlight';
 import '@uiw/react-md-editor/markdown-editor.css';
-import QRCode from 'qrcode.react'
+import {QRCodeCanvas} from 'qrcode.react';
 
 import {actions, useDispatch, useShallowSelector} from '../../../redux';
 
@@ -17,6 +17,8 @@ import {OrganizationDataViewer} from '../../Organization';
 import useFirebase from '../../../firebase';
 import {v4 as uuidV4} from 'uuid';
 import DatePicker from 'react-date-picker';
+import 'react-date-picker/dist/DatePicker.css';
+import 'react-calendar/dist/Calendar.css';
 import {statusMap} from './statusInterface';
 
 const seedData = {
@@ -133,7 +135,7 @@ export const SingleInvoiceViewer = () => {
             <Container className='my-3 d-print-none'>
                 <Row>
                     <Col>
-                        <button className='btn btn-primary float-right' onClick={printInvoice}>
+                        <button className='btn btn-primary float-end' onClick={printInvoice}>
                             Print
                         </button>
                     </Col>
@@ -329,7 +331,7 @@ const V1 = ({
                                                 Edit
                                             </Nav.Link>
                                         </Nav.Item>
-                                        <Nav.Item className='ml-auto'>
+                                        <Nav.Item className='ms-auto'>
                                             <Nav.Link
                                                 className='btn btn-outline-secondary'
                                                 onClick={() => {
@@ -354,7 +356,7 @@ const V1 = ({
                                 {!!cancelEditInvoice && (
                                     <Nav.Item
                                         className={`${
-                                            !(editable && ['1', '2'].includes(invoice_status)) ? 'ml-auto' : ''
+                                            !(editable && ['1', '2'].includes(invoice_status)) ? 'ms-auto' : ''
                                         }`}
                                     >
                                         <Nav.Link className='btn btn-outline-secondary' onClick={cancelEditInvoice}>
@@ -394,7 +396,7 @@ const V1 = ({
                         <h2 className='h1'>Invoice</h2>
                         <Row>
                             <Col xs={6}>
-                                <p className={'mb-0 font-weight-bold'}>Invoice Date</p>
+                                <p className={'mb-0 fw-bold'}>Invoice Date</p>
                                 {editing ? (
                                     <DatePicker
                                         value={invoice_date ? new Date(invoice_date) : null}
@@ -413,7 +415,7 @@ const V1 = ({
                                 )}
                             </Col>
                             <Col xs={6}>
-                                <p className={'mb-0 font-weight-bold'}>Invoice No.</p>
+                                <p className={'mb-0 fw-bold'}>Invoice No.</p>
                                 {editing ? (
                                     <input
                                         className='form-control form-control-sm'
@@ -518,7 +520,7 @@ const V1 = ({
                                 <p className='small mb-0'>
                                     &lt;Scan to View online&gt;
                                 </p>
-                                <QRCode
+                                <QRCodeCanvas
                                     level='M'
                                     size={192}
                                     value={`https://${import.meta.env.REACT_APP_DOMAIN}/view_single_invoice/${currentInvoiceData.id}`}
@@ -550,10 +552,10 @@ const SubtotalNameEditor = ({editable, value, setValue}) => {
     if (editing)
         return (
             <>
-                <Button variant='danger' className='px-2 py-1 mr-2' onClick={cancelEdit}>
+                <Button variant='danger' className='px-2 py-1 me-2' onClick={cancelEdit}>
                     <FontAwesomeIcon icon={faTimes} />
                 </Button>
-                <Button variant='success' className='px-2 py-1 mr-2' onClick={saveEdit}>
+                <Button variant='success' className='px-2 py-1 me-2' onClick={saveEdit}>
                     <FontAwesomeIcon icon={faCheckCircle} />
                 </Button>
                 <input
@@ -566,11 +568,11 @@ const SubtotalNameEditor = ({editable, value, setValue}) => {
     return (
         <>
             {editable && (
-                <Button className='px-2 py-1 mr-2' onClick={() => setEditing(true)}>
+                <Button className='px-2 py-1 me-2' onClick={() => setEditing(true)}>
                     <FontAwesomeIcon icon={faEdit} />
                 </Button>
             )}
-            <p className='font-weight-bold py-1'>{subtotalName}</p>
+            <p className='fw-bold py-1'>{subtotalName}</p>
         </>
     );
 };
@@ -660,7 +662,7 @@ const InvoiceRow = ({editable, rowData, saveRowData, deleteRow}) => {
                 <td>
                     {editable && editing ? (
                         <>
-                            <Button variant='danger' className='px-2 py-1 mr-2' onClick={cancelEdit}>
+                            <Button variant='danger' className='px-2 py-1 me-2' onClick={cancelEdit}>
                                 <FontAwesomeIcon icon={faTimes} />
                             </Button>
                             <Button variant='success' className='px-2 py-1' onClick={saveEdit}>
@@ -669,7 +671,7 @@ const InvoiceRow = ({editable, rowData, saveRowData, deleteRow}) => {
                         </>
                     ) : (
                         <>
-                            <Button variant='danger' className='px-2 py-1 mr-2' onClick={() => deleteRow()}>
+                            <Button variant='danger' className='px-2 py-1 me-2' onClick={() => deleteRow()}>
                                 <FontAwesomeIcon icon={faTrash} />
                             </Button>
                             <Button variant='primary' className='px-2 py-1' onClick={() => setEditing(true)}>
@@ -687,7 +689,7 @@ const DescriptionDisplay = ({editing, text, changeText}) =>
         <textarea rows={3} className='form-control' value={text} onChange={changeText} />
     ) : (
         <p>
-            <span key={'i'} className='font-weight-bold'>
+            <span key={'i'} className='fw-bold'>
                 {text.split('\n')[0]}
             </span>
             {text.split('\n').length > 1 &&
@@ -715,7 +717,7 @@ const NumberDisplay = ({editing, formatter, number, changeNumber}) => {
 };
 
 // preview with the same renderer as the saved and printed remarks
-const editorComponents = {preview: (source) => <ReactMarkdown source={source} />};
+const editorComponents = {preview: (source) => <Markdown>{source}</Markdown>};
 const editorModes = [commands.codeEdit, commands.codePreview];
 
 const Remarks = ({editable, value, saveValue}) => {
@@ -734,19 +736,19 @@ const Remarks = ({editable, value, saveValue}) => {
         <div className='remarks'>
             {editable && (
                 <div className='d-flex flex-row align-items-center justify-content-between'>
-                    <p className='font-weight-bold mb-0 h4'>Side Remarks</p>
+                    <p className='fw-bold mb-0 h4'>Side Remarks</p>
                     <div className='d-flex flex-row'>
                         {editing ? (
                             <>
-                                <Button variant='danger' className='px-2 py-1 ml-2' onClick={cancelEdit}>
+                                <Button variant='danger' className='px-2 py-1 ms-2' onClick={cancelEdit}>
                                     <FontAwesomeIcon icon={faTimes} />
                                 </Button>
-                                <Button variant='success' className='px-2 py-1 ml-2' onClick={saveEdit}>
+                                <Button variant='success' className='px-2 py-1 ms-2' onClick={saveEdit}>
                                     <FontAwesomeIcon icon={faCheckCircle} />
                                 </Button>
                             </>
                         ) : (
-                            <Button variant='primary' className='px-2 py-1 ml-4' onClick={() => setEditing(true)}>
+                            <Button variant='primary' className='px-2 py-1 ms-4' onClick={() => setEditing(true)}>
                                 <FontAwesomeIcon icon={faEdit} />
                             </Button>
                         )}
@@ -764,7 +766,7 @@ const Remarks = ({editable, value, saveValue}) => {
                     />
                 </div>
             ) : (
-                <ReactMarkdown source={markdown} />
+                <Markdown>{markdown}</Markdown>
             )}
         </div>
     );
@@ -829,22 +831,22 @@ const Totals = ({editable, startName, entries, totalAdjustments, saveTotalAdjust
             {editable && (
                 <>
                     <div className='d-flex flex-row align-items-center justify-content-between'>
-                        <p className='font-weight-bold mb-0 h4'>Totalling Adjustments</p>
+                        <p className='fw-bold mb-0 h4'>Totalling Adjustments</p>
                         <div className='d-flex flex-row'>
                             {editing ? (
                                 <>
-                                    <Button variant='danger' className='px-2 py-1 ml-2' onClick={cancelEdit}>
+                                    <Button variant='danger' className='px-2 py-1 ms-2' onClick={cancelEdit}>
                                         <FontAwesomeIcon icon={faTimes} />
                                     </Button>
-                                    <Button variant='success' className='px-2 py-1 ml-2' onClick={saveEdit}>
+                                    <Button variant='success' className='px-2 py-1 ms-2' onClick={saveEdit}>
                                         <FontAwesomeIcon icon={faCheckCircle} />
                                     </Button>
-                                    <Button variant='primary' className='px-2 py-1 ml-2' onClick={addRow}>
+                                    <Button variant='primary' className='px-2 py-1 ms-2' onClick={addRow}>
                                         <FontAwesomeIcon icon={faPlus} />
                                     </Button>
                                 </>
                             ) : (
-                                <Button variant='primary' className='px-2 py-1 ml-4' onClick={() => setEditing(true)}>
+                                <Button variant='primary' className='px-2 py-1 ms-4' onClick={() => setEditing(true)}>
                                     <FontAwesomeIcon icon={faEdit} />
                                 </Button>
                             )}
@@ -909,9 +911,9 @@ const TotalRow = ({value}) => {
 const TotalRowValueDisplay = ({value}) => (
     <div className='totalEntries'>
         <div>
-            <p className={value.separateBefore || value.first ? 'font-weight-bold' : null}>{value.description}</p>
+            <p className={value.separateBefore || value.first ? 'fw-bold' : null}>{value.description}</p>
         </div>
-        <div className={`${value.separateBefore ? 'separateBefore' : null} ${value.first && 'font-weight-bold'}`}>
+        <div className={`${value.separateBefore ? 'separateBefore' : null} ${value.first && 'fw-bold'}`}>
             <p>{rpDisplay(value.value)}</p>
         </div>
     </div>
@@ -956,10 +958,10 @@ const TotalRowEditor = ({value, changeValue, isChain, deleteRow}) => {
         changeValue({...value, actionValue: newActionValue});
     };
     return (
-        <div className={`totalEntries editor flex-column ${isChain ? 'w-auto ml-4' : ''}`}>
+        <div className={`totalEntries editor flex-column ${isChain ? 'w-auto ms-4' : ''}`}>
             <div className='d-flex flex-row w-100 align-items-center'>
-                <div className='form-group w-100'>
-                    <label>Step Name</label>
+                <div className='mb-3 w-100'>
+                    <label className='form-label'>Step Name</label>
                     <input
                         className='form-control w-100'
                         value={value.name}
@@ -968,16 +970,16 @@ const TotalRowEditor = ({value, changeValue, isChain, deleteRow}) => {
                     />
                 </div>
 
-                <div className='ml-4'>
+                <div className='ms-4'>
                     <Button variant='danger' className='px-2 py-1' onClick={() => deleteRow()}>
                         <FontAwesomeIcon icon={faTrash} />
                     </Button>
                 </div>
             </div>
             <div className='row'>
-                <div className={`col-6 form-group`}>
-                    <label>Type</label>
-                    <select className='form-control' value={value.action} onChange={changeActionType}>
+                <div className={`col-6 mb-3`}>
+                    <label className='form-label'>Type</label>
+                    <select className='form-select' value={value.action} onChange={changeActionType}>
                         {Object.keys(actionProcessor)
                             .filter((r) => !isChain || r !== 'chain')
                             .map((r) => (
@@ -986,8 +988,8 @@ const TotalRowEditor = ({value, changeValue, isChain, deleteRow}) => {
                     </select>
                 </div>
                 {
-                    <div className='col-6 form-group'>
-                        <label>Value</label>
+                    <div className='col-6 mb-3'>
+                        <label className='form-label'>Value</label>
                         <div className='d-flex flex-row'>
                             <input
                                 type='number'
@@ -997,7 +999,7 @@ const TotalRowEditor = ({value, changeValue, isChain, deleteRow}) => {
                                 readOnly={value.action === 'chain'}
                             />
                             {value.action === 'chain' && (
-                                <Button variant='primary' className='px-2 py-1 ml-4' onClick={addSubrow}>
+                                <Button variant='primary' className='px-2 py-1 ms-4' onClick={addSubrow}>
                                     <FontAwesomeIcon icon={faPlus} />
                                 </Button>
                             )}
@@ -1019,8 +1021,8 @@ const TotalRowEditor = ({value, changeValue, isChain, deleteRow}) => {
                 </>
             )}
             {!isChain && (
-                <div className='form-group w-100'>
-                    <label>Result Name</label>
+                <div className='mb-3 w-100'>
+                    <label className='form-label'>Result Name</label>
                     <input className='form-control w-100' value={value.resultName} onChange={changeResultName} />
                 </div>
             )}

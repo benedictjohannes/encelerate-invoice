@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import './App.scss';
 import useFirebase from './firebase';
 import {useDispatch, actions, useSelector} from './redux';
-import {BrowserRouter, Routes, Route, Outlet} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Outlet} from 'react-router';
 
 import NavMenu from './components/NavMenu';
 

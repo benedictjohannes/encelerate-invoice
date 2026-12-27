@@ -4,6 +4,11 @@
         margin-bottom: 0;
     }
     border: 2px solid #888;
+    tbody,
+    tr,
+    td {
+        border-color: #dee2e6;
+    }
     th {
         border-bottom: 2px solid #888;
         text-align: right;

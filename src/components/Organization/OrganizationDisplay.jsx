@@ -11,7 +11,7 @@ import {Button} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faTrash, faPlus} from '@fortawesome/free-solid-svg-icons';
 
-import {useNavigate, useParams} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router';
 
 const seedData = {
     name: 'Your Organization Name',
@@ -160,7 +160,7 @@ const OrganizationDisplay = () => {
                                         </Nav.Link>
                                     </Nav.Item>
 
-                                    <Nav.Item className='ml-auto'>
+                                    <Nav.Item className='ms-auto'>
                                         {organizationId ? (
                                             <Nav.Link
                                                 disabled={
@@ -195,7 +195,7 @@ const OrganizationDisplay = () => {
                                     )}
                                 </>
                             )}
-                            <Nav.Item className={`${!editable && 'ml-auto'}`}>
+                            <Nav.Item className={`${!editable && 'ms-auto'}`}>
                                 <Nav.Link
                                     className='btn btn-outline-secondary'
                                     onClick={() => navigate('/organizations')}
@@ -249,9 +249,9 @@ const LogoDropzone = ({onFile}) => {
                 })}
             >
                 <input {...getInputProps()} />
-                <p className='font-weight-bold mb-0'>
+                <p className='fw-bold mb-0'>
                     Drop your logo file here or
-                    <span className='btn btn-sm btn-primary ml-3'>Select file</span>
+                    <span className='btn btn-sm btn-primary ms-3'>Select file</span>
                 </p>
                 <p className='mb-0'>
                     Accepted files: <code>.jpeg, .jpg, .png</code>
@@ -321,9 +321,9 @@ const OrganizationDataEditor = ({logoImg, setLogoFile, organizationData, setOrga
                                     value={row.field}
                                     onChange={e => changeOrganizationDetail(e, index, true)}
                                 />
-                                <Button variant='danger' className='py-1 float-right mt-1'><FontAwesomeIcon icon={faTrash} onClick={() => deleteOrganizationDetail(index)}/></Button>
+                                <Button variant='danger' className='py-1 float-end mt-1'><FontAwesomeIcon icon={faTrash} onClick={() => deleteOrganizationDetail(index)}/></Button>
                             </dt>
-                            <dd className='w-75 pl-2'>
+                            <dd className='w-75 ps-2'>
                                 <textarea
                                     className='form-control w-100 px-1'
                                     value={row.value}
@@ -334,7 +334,7 @@ const OrganizationDataEditor = ({logoImg, setLogoFile, organizationData, setOrga
                         </React.Fragment>
                     ))}
             </dl>
-            <Button variant='primary' className='float-right py-1' onClick={addOrganizationDetail}><FontAwesomeIcon icon={faPlus}/></Button>
+            <Button variant='primary' className='float-end py-1' onClick={addOrganizationDetail}><FontAwesomeIcon icon={faPlus}/></Button>
         </div>
     );
 };
@@ -359,7 +359,7 @@ export const OrganizationDataViewer = ({logoImg, organizationData, dataOnly = fa
                 {detail.map((row,i) => (
                     <React.Fragment key={i}>
                         <dt className='w-25'>{row.field}</dt>
-                        <dd className='w-75 pl-2'>{row.value}</dd>
+                        <dd className='w-75 ps-2'>{row.value}</dd>
                     </React.Fragment>
                 ))}
             </dl>
@@ -478,9 +478,9 @@ const OrganizationMemberDisplayer = ({editable, data, setData, addData, memberTy
         setValidNewMember(null);
     };
     return (
-        <div className='border border-primary border-rounded p-3 rounded mb-3'>
+        <div className='border border-primary p-3 rounded mb-3'>
             <div>
-                <p className='font-weight-bold'>{memberType}</p>
+                <p className='fw-bold'>{memberType}</p>
             </div>
             {data &&
                 data.length &&
@@ -506,7 +506,7 @@ const OrganizationMemberDisplayer = ({editable, data, setData, addData, memberTy
                         value={newMember}
                         placeholder={'new@email.address'}
                     />
-                    <button className='btn btn-primary ml-2' disabled={!validNewMember} onClick={() => addMember()}>
+                    <button className='btn btn-primary ms-2' disabled={!validNewMember} onClick={() => addMember()}>
                         <FontAwesomeIcon icon={faPlus} />
                     </button>
                 </div>

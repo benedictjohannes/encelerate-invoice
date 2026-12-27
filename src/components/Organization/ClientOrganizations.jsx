@@ -4,7 +4,7 @@ import * as yup from 'yup';
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faEdit, faTrash, faCheckCircle, faTimes, faSpinner} from '@fortawesome/free-solid-svg-icons';
-import {useNavigate} from 'react-router-dom';
+import {useNavigate} from 'react-router';
 
 import {useShallowSelector, actions, useDispatch, useSelector} from '../../redux';
 import useFirebase from '../../firebase';
@@ -98,7 +98,7 @@ const ClientListTable = ({clients, replaceClient, deleteClient, activeId}) => (
             <tr>
                 <th width='50%'>Organization</th>
                 <th width='30%'>Alias</th>
-                <th width='20%' className='text-right'>
+                <th width='20%' className='text-end'>
                     Actions
                 </th>
             </tr>
@@ -130,7 +130,7 @@ const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
                     <div className='previewLogoSq'>
                         <img src={client.logoUrl} alt='Organization Logo' />
                     </div>
-                    <p className='h4 mb-0 ml-3'>{client.name}</p>
+                    <p className='h4 mb-0 ms-3'>{client.name}</p>
                 </div>
             </td>
             <td className='align-middle'>
@@ -138,7 +138,7 @@ const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
                     {editing ? (
                         <input className='form-control' value={alias} onChange={e => setAlias(e.target.value)} />
                     ) : (
-                        <p className='h4 mb-0 ml-2'>{client.alias ? client.alias : 'Not set'}</p>
+                        <p className='h4 mb-0 ms-2'>{client.alias ? client.alias : 'Not set'}</p>
                     )}
                 </div>
             </td>
@@ -147,7 +147,7 @@ const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
                     {editing ? (
                         <>
                             <button
-                                className='btn btn-danger ml-auto'
+                                className='btn btn-danger ms-auto'
                                 onClick={() => {
                                     setEditing(false);
                                     setAlias(client.alias);
@@ -156,7 +156,7 @@ const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
                                 <FontAwesomeIcon icon={faTimes} />
                             </button>
                             <button
-                                className='btn btn-success ml-2'
+                                className='btn btn-success ms-2'
                                 onClick={() => {
                                     setEditing(false);
                                     setClient({...client, alias: alias});
@@ -167,10 +167,10 @@ const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
                         </>
                     ) : (
                         <>
-                            <button className='btn btn-danger ml-auto' onClick={() => deleteClient()}>
+                            <button className='btn btn-danger ms-auto' onClick={() => deleteClient()}>
                                 <FontAwesomeIcon icon={faTrash} />
                             </button>
-                            <button className='btn btn-success ml-2' onClick={() => setEditing(true)}>
+                            <button className='btn btn-success ms-2' onClick={() => setEditing(true)}>
                                 <FontAwesomeIcon icon={faEdit} />
                             </button>
                         </>
@@ -316,11 +316,11 @@ const ClientAdder = ({backToList}) => {
                             </Col>
                             <Col>
                                 <div className='d-flex flex-row align-items-baseline'>
-                                    <p className='mb-0 mr-2'>Alias</p>
+                                    <p className='mb-0 me-2'>Alias</p>
                                     <input
                                         onChange={e => setAlias(e.target.value)}
                                         value={alias}
-                                        className='flex-grow-1 form-control mb-4 ml-2 mt-3 py-0'
+                                        className='flex-grow-1 form-control mb-4 ms-2 mt-3 py-0'
                                     />
                                 </div>
                                 <div className='d-flex flex-row justify-content-between'>

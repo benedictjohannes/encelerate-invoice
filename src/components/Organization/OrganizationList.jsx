@@ -1,6 +1,6 @@
 import React from 'react';
 import {useShallowSelector, actions, useDispatch} from '../../redux';
-import {Link, useNavigate} from 'react-router-dom';
+import {Link, useNavigate} from 'react-router';
 
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 
@@ -24,7 +24,7 @@ const OrganizationList = () => {
                         <Nav.Item>
                             <Nav.Link active>Organization List</Nav.Link>
                         </Nav.Item>
-                        <Nav.Item className='ml-auto'>
+                        <Nav.Item className='ms-auto'>
                             <Nav.Link className='btn btn-outline-primary' as={Link} to='/organizations/create'>
                                 Create New
                             </Nav.Link>
@@ -64,7 +64,7 @@ const OrganizationListTable = ({organizations, activeEmail, manageInvoice, activ
         <thead>
             <tr>
                 <th width='75%'>Organization</th>
-                <th width='25%' className='text-right'>
+                <th width='25%' className='text-end'>
                     Actions
                 </th>
             </tr>
@@ -77,16 +77,16 @@ const OrganizationListTable = ({organizations, activeEmail, manageInvoice, activ
                             <div className='previewLogoSq' style={{width: 100}}>
                                 <img src={organization.logoUrl} alt='Orgranization Logo' />
                             </div>
-                            <p className='h4 mb-0 ml-3'>{organization.name}</p>
+                            <p className='h4 mb-0 ms-3'>{organization.name}</p>
                         </div>
                     </td>
                     <td className='align-middle'>
                         <div className='d-flex flex-row'>
-                            <Link to={`/organizations/manage/${organization.id}`} className='btn btn-secondary ml-auto'>
+                            <Link to={`/organizations/manage/${organization.id}`} className='btn btn-secondary ms-auto'>
                                 {organization.superadmins.includes(activeEmail) ? 'Manage' : 'View'}
                             </Link>
                             <button
-                                className={`btn ml-2 ${organization.id === activeId ? 'btn-warning' : 'btn-primary'}`}
+                                className={`btn ms-2 ${organization.id === activeId ? 'btn-warning' : 'btn-primary'}`}
                                 onClick={() => manageInvoice(organization.id)}
                             >
                                 {organization.admins.includes(activeEmail) ? 'Manage Invoices' : 'View Invoices'}

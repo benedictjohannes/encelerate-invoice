@@ -1,7 +1,7 @@
 import React, {useState, useCallback, useEffect} from 'react';
 
 import {Container, Row, Col, Button, Nav} from 'react-bootstrap';
-import {useNavigate, Link} from 'react-router-dom';
+import {useNavigate, Link} from 'react-router';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCheckCircle, faTimes, faEdit, faCopy, faEye, faArrowDown, faArrowUp, faLink} from '@fortawesome/free-solid-svg-icons';
 
@@ -113,7 +113,7 @@ const InvoiceList = () => {
                                         Invoices for me
                                     </Nav.Link>
                                 </Nav.Item>
-                                <Nav.Item className='ml-auto'>
+                                <Nav.Item className='ms-auto'>
                                     <Nav.Link className='btn btn-outline-secondary' onClick={changeOrganization}>
                                         Change Organization
                                     </Nav.Link>
@@ -181,7 +181,7 @@ const ThRenderer = ({
         className={`${sort === field ? 'text-primary' : ''}`}
         onClick={() => sortField(field)}
     >
-        <span className='mr-2' style={{cursor: 'pointer'}}>{title}</span>
+        <span className='me-2' style={{cursor: 'pointer'}}>{title}</span>
         {sort !== field ? null : <FontAwesomeIcon icon={directionAsc ? faArrowDown : faArrowUp}/>}
     </th>
 )
@@ -241,7 +241,7 @@ const InvoiceListTable = ({invoices, direction, updateStatus, setViewSingleInvoi
                 <ThRenderer width='23%' title='Value' field='value' {...{sort, sortField, directionAsc}}/>
                 <ThRenderer width='23%' title={direction === 'from' ? 'To' : 'From'} field='direction' {...{sort, sortField, directionAsc}}/>
                 <ThRenderer width='22%' title='Status' field='status' {...{sort, sortField, directionAsc}}/>
-                <th width='13%' className='text-right'>
+                <th width='13%' className='text-end'>
                     Actions
                 </th>
             </tr>
@@ -266,10 +266,10 @@ const InvoiceListTable = ({invoices, direction, updateStatus, setViewSingleInvoi
                         </td>
                         <td className='align-middle'>
                             <div className='d-flex flex-row justify-content-end'>
-                                <button className='btn btn-primary mr-2' onClick={() => setViewSingleInvoice(id)}>
+                                <button className='btn btn-primary me-2' onClick={() => setViewSingleInvoice(id)}>
                                     <FontAwesomeIcon icon={faEye} />
                                 </button>
-                                <button className='btn btn-primary mr-2' onClick={() => copyInvoice(id)}>
+                                <button className='btn btn-primary me-2' onClick={() => copyInvoice(id)}>
                                     <FontAwesomeIcon icon={faCopy} />
                                 </button>
                                 <GetLinkButton {...{id, copyInvoiceLink}} />
@@ -298,26 +298,26 @@ const StatusCell = ({invoice_status, updateStatus, id, direction}) => {
         <div className='d-flex flex-row align-items-center justify-content-between'>
             {editing ? (
                 <>
-                    <select className='form-control' value={status} onChange={e => setStatus(e.target.value)}>
+                    <select className='form-select' value={status} onChange={e => setStatus(e.target.value)}>
                         {Object.keys(statusMap).map(s => (
                             <option disabled={!usedAvailableStatus[invoice_status].includes(s)} key={s} value={s}>
                                 {statusMap[s]}
                             </option>
                         ))}
                     </select>
-                    <Button variant='danger' className='px-2 py-1 ml-1' onClick={cancelEdit}>
+                    <Button variant='danger' className='px-2 py-1 ms-1' onClick={cancelEdit}>
                         <FontAwesomeIcon icon={faTimes} />
                     </Button>
-                    <Button variant='success' className='px-2 py-1 ml-1' onClick={saveEdit}>
+                    <Button variant='success' className='px-2 py-1 ms-1' onClick={saveEdit}>
                         <FontAwesomeIcon icon={faCheckCircle} />
                     </Button>
                 </>
             ) : (
                 <>
-                    <p className='font-weight-bold py-1 mb-0'>{statusMap[invoice_status]}</p>
+                    <p className='fw-bold py-1 mb-0'>{statusMap[invoice_status]}</p>
                     {direction === 'from' || invoice_status === '2' ? (
                         <Button
-                            className='px-2 py-1 ml-1'
+                            className='px-2 py-1 ms-1'
                             onClick={() => setEditing(true)}
                             disabled={!usedAvailableStatus[invoice_status].length}
                         >

@@ -19,7 +19,7 @@ const MaskDiv = () => {
             message && <p className='mb-5'>{title}</p>
         }
         {
-            dismissable && <button className='btn btn-warning font-weight-bold' onClick={() => dispatch({type: actions.MASKDIV_SET, payload: false})}>Dismiss</button>
+            dismissable && <button className='btn btn-warning fw-bold' onClick={() => dispatch({type: actions.MASKDIV_SET, payload: false})}>Dismiss</button>
         }
     </div>
 }

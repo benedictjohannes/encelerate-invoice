@@ -3,7 +3,7 @@ import useFirebase from '../firebase';
 import {useDispatch, actions, useSelector} from '../redux';
 
 import {Form} from 'react-bootstrap';
-import {Outlet} from 'react-router-dom';
+import {Outlet} from 'react-router';
 import {Formik} from 'formik';
 import * as yup from 'yup';
 import {Button} from 'react-bootstrap';
@@ -61,7 +61,7 @@ const SignUpForm = () => {
             >
                 {({values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting}) => (
                     <Form onSubmit={handleSubmit}>
-                        <Form.Group controlId='displayName'>
+                        <Form.Group controlId='displayName' className='mb-3'>
                             <Form.Label>Display Name</Form.Label>
                             <Form.Control
                                 type='text'
@@ -76,7 +76,7 @@ const SignUpForm = () => {
                                 <div className='is-invalid'>{errors.displayName}</div>
                             ) : null}
                         </Form.Group>
-                        <Form.Group controlId='email'>
+                        <Form.Group controlId='email' className='mb-3'>
                             <Form.Label>Email Address</Form.Label>
                             <Form.Control
                                 type='text'
@@ -89,7 +89,7 @@ const SignUpForm = () => {
                             />
                             {touched.email && errors.email ? <div className='is-invalid'>{errors.email}</div> : null}
                         </Form.Group>
-                        <Form.Group controlId='pass1'>
+                        <Form.Group controlId='pass1' className='mb-3'>
                             <Form.Label>Your Password</Form.Label>
                             <Form.Control
                                 type='password'
@@ -102,7 +102,7 @@ const SignUpForm = () => {
                             />
                             {touched.pass1 && errors.pass1 ? <div className='is-invalid'>{errors.pass1}</div> : null}
                         </Form.Group>
-                        <Form.Group controlId='pass2'>
+                        <Form.Group controlId='pass2' className='mb-3'>
                             <Form.Label>Repeat Password</Form.Label>
                             <Form.Control
                                 type='password'
@@ -186,7 +186,7 @@ const SignInForm = () => {
             >
                 {({values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting}) => (
                     <Form onSubmit={handleSubmit}>
-                        <Form.Group controlId='email'>
+                        <Form.Group controlId='email' className='mb-3'>
                             <Form.Label>Email Address</Form.Label>
                             <Form.Control
                                 type='text'
@@ -199,7 +199,7 @@ const SignInForm = () => {
                             />
                             {touched.email && errors.email ? <div className='is-invalid'>{errors.email}</div> : null}
                         </Form.Group>
-                        <Form.Group controlId='pass'>
+                        <Form.Group controlId='pass' className='mb-3'>
                             <Form.Label>Your Password</Form.Label>
                             <Form.Control
                                 type='password'
@@ -303,7 +303,7 @@ const ForgetForm = () => {
             >
                 {({values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting}) => (
                     <Form onSubmit={handleSubmit}>
-                        <Form.Group controlId='email'>
+                        <Form.Group controlId='email' className='mb-3'>
                             <Form.Label>Email Address</Form.Label>
                             <Form.Control
                                 type='text'

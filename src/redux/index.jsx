@@ -1,6 +1,7 @@
 import React from 'react';
 import {Provider, useSelector, useDispatch, shallowEqual} from 'react-redux';
-import {createStore, combineReducers} from 'redux';
+// plain Redux is enough here; createStore is only marked deprecated to promote Redux Toolkit
+import {legacy_createStore as createStore, combineReducers} from 'redux';
 
 import sessionReducer from './session';
 import loginLogoutReducer from './login_logout';
@@ -30,9 +31,9 @@ export const rootReducer = combineReducers(reducers);
 
 export const store = createStore(
     rootReducer,
-    import.meta.env.DEV &&
-        window.__REDUX_DEVTOOLS_EXTENSION__ &&
-        window.__REDUX_DEVTOOLS_EXTENSION__({trace: true, traceLimit: 50})
+    import.meta.env.DEV && window.__REDUX_DEVTOOLS_EXTENSION__
+        ? window.__REDUX_DEVTOOLS_EXTENSION__({trace: true, traceLimit: 50})
+        : undefined
 );
 
 const ReduxProvider = ({children}) => <Provider store={store}>{children}</Provider>;

@@ -1,21 +1,55 @@
+// keep the Bootstrap 4 look on Bootstrap 5
+$blue: #007bff;
+$green: #28a745;
+$cyan: #17a2b8;
+$dark: #343a40;
+$min-contrast-ratio: 3;
+$enable-rfs: false;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$table-cell-padding-y: 0.75rem;
+$table-cell-padding-x: 0.75rem;
 $grid-gutter-width: 24px;
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px);
 
 @import '../node_modules/bootstrap/scss/functions';
 @import '../node_modules/bootstrap/scss/variables';
+@import '../node_modules/bootstrap/scss/variables-dark';
+@import '../node_modules/bootstrap/scss/maps';
 @import '../node_modules/bootstrap/scss/mixins';
-
+@import '../node_modules/bootstrap/scss/utilities';
+@import '../node_modules/bootstrap/scss/root';
 @import '../node_modules/bootstrap/scss/reboot';
 @import '../node_modules/bootstrap/scss/type';
 @import '../node_modules/bootstrap/scss/grid';
+@import '../node_modules/bootstrap/scss/containers';
 @import '../node_modules/bootstrap/scss/tables';
 @import '../node_modules/bootstrap/scss/forms';
 @import '../node_modules/bootstrap/scss/buttons';
-@import '../node_modules/bootstrap/scss/input-group';
 @import '../node_modules/bootstrap/scss/nav';
 @import '../node_modules/bootstrap/scss/navbar';
-@import '../node_modules/bootstrap/scss/utilities';
-@import '../node_modules/bootstrap/scss/print';
 @import '../node_modules/bootstrap/scss/transitions';
+@import '../node_modules/bootstrap/scss/utilities/api';
+@import './print';
+
+// outline buttons used as tabs keep their button colours over .nav-link
+.nav-link.btn {
+    color: var(--bs-btn-color);
+    &:hover {
+        color: var(--bs-btn-hover-color);
+        background-color: var(--bs-btn-hover-bg);
+    }
+    &:disabled,
+    &.disabled {
+        color: var(--bs-btn-disabled-color);
+    }
+}
+.table > thead {
+    th {
+        border-bottom-width: 2px;
+    }
+}
 
 .signInOutForm {
     width: 100%;
@@ -40,7 +74,7 @@ $grid-gutter-width: 24px;
     justify-content: center;
     align-items: center;
     color: #fff;
-    text-shadow: lighten($color: #000000, $amount: 10);
+    text-shadow: #1a1a1a;
 }
 .dz {
     height: 80px;
