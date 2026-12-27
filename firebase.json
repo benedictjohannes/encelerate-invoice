@@ -29,7 +29,10 @@
     "rewrites": [
       {
         "source": "/api/getInvoiceById",
-        "function": "getInvoiceById"
+        "function": {
+          "functionId": "getInvoiceByIdV2",
+          "region": "us-central1"
+        }
       },
       {
         "source": "**",

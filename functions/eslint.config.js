@@ -1,16 +1,17 @@
-{
-  // Stop here: don't inherit the React app's eslintConfig from ../package.json
-  "root": true,
+const js = require('@eslint/js')
+const globals = require('globals')
+const promise = require('eslint-plugin-promise')
 
-  "parserOptions": {
-    // Required for certain syntax usages
-    "ecmaVersion": 2017
-  },
-  "plugins": [
-    "promise"
-  ],
-  "extends": "eslint:recommended",
-  "rules": {
+module.exports = [
+  js.configs.recommended,
+  {
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      globals: globals.node
+    },
+    plugins: {promise},
+    rules: {
     // Removed rule "disallow the use of console" from recommended eslint rules
     "no-console": "off",
 
@@ -62,9 +63,6 @@
     // Warn against unnecessary labels    
     "no-extra-label": 1,
 
-    // Disallow leading or trailing decimal points in numeric literals
-    "no-floating-decimal": 2,
-
     // Warn against shorthand type conversions
     "no-implicit-coercion": 1,
 
@@ -95,20 +93,8 @@
     // Disallow comparing against -0
     "no-compare-neg-zero": 2,
 
-    // Warn against catch clause parameters from shadowing variables in the outer scope
-    "no-catch-shadow": 1,
-
     // Disallow identifiers from shadowing restricted names
     "no-shadow-restricted-names": 2,
-
-    // Enforce return statements in callbacks of array methods
-    "callback-return": 2,
-
-    // Require error handling in callbacks
-    "handle-callback-err": 2,
-
-    // Warn against string concatenation with __dirname and __filename
-    "no-path-concat": 1,
 
     // Prefer using arrow functions for callbacks
     "prefer-arrow-callback": 1,
@@ -122,5 +108,6 @@
 
     // Warn against nested then() or catch() statements
     "promise/no-nesting": 1
+    }
   }
-}
+]

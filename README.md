@@ -2,14 +2,14 @@
 
 A simple invoicing app on Firebase. It powers <https://invoice.encelerate.com/>, which is live and working.
 
-> **Partly modernized.** The frontend builds with Vite and Bun. The Cloud Function in `functions/` still targets Node 8, which Firebase no longer accepts for deploys; the already deployed function keeps running. React and the UI libraries are still at their 2020 major versions.
+> **Partly modernized.** The frontend builds with Vite and Bun, and the Cloud Function in `functions/` runs on Node 24 (Cloud Functions 2nd gen). React and the UI libraries are still at their 2020 major versions.
 
 This code started as the `encelerate` branch of [react-hook-redux-firebase-auth-firestore-invoice](https://github.com/benedictjohannes/react-hook-redux-firebase-auth-firestore-invoice), now archived. Its `master` branch holds the bare Firebase + React bootstrap.
 
 ## Layout
 
 - `src/`, `public/`: the React app, built into `build/`
-- `functions/`: the `getInvoiceById` Cloud Function behind the shareable invoice link (needs its own `npm install`)
+- `functions/`: the `getInvoiceByIdV2` Cloud Function behind the shareable invoice link (needs its own `npm install`)
 - `firebase.json`, `.firebaserc`: Firebase hosting and project configuration
 - `firestore.rules`, `firestore.indexes.json`, `storage.rules`: security rules and indexes
 
@@ -25,6 +25,16 @@ bun run preview   # serve the production build
 ```
 
 Deploy with `firebase deploy --only hosting` after building, and rules with `firebase deploy --only firestore:rules,storage`.
+
+### Cloud Function
+
+```sh
+cd functions && npm install
+firebase emulators:start --only functions,firestore,hosting --project demo-encelerate
+firebase deploy --only functions:getInvoiceByIdV2
+```
+
+The emulators need Java. The hosting emulator serves `build/` and applies the `/api/getInvoiceById` rewrite. Deploy the function before the first hosting deploy, as the rewrite points to it.
 
 ## Project bootstrap
 
@@ -43,7 +53,7 @@ As such, if you want to deploy the invoice app, you'll need to:
 2. Configure `REACT_APP_IMAGE_FILES_DOMAIN` in `.env` to point to storage bucket of firebase-managed storage bucket.   
 *see previous version*
 2. Deploy firestore security rules (`firestore.rules`).
-3. Deploy firebase function to return invoice data in single invoice view URL (in `functions/` directory; needs a separate `npm install` from the project).
+3. Deploy firebase function to return invoice data in single invoice view URL (in `functions/` directory; needs a separate `npm install` from the project). Change `serviceAccount` in `functions/index.js` to your own project's.
 4. Deploy firebase storage rules (`storage.rules`).
 5. Configure and deploy `firebase.json` hosting in order to enable sharable single invoice view URL. Configure `REACT_APP_FUNCTION_PATH` in `.env` in accordance with rewrite in `firebase.json` as the single invoice view URL will directly call firebase function for the data source. `REACT_APP_FUNCTION_DOMAIN` in `.env` _must_ be the Firebase hosted domain in which the function is deployed.
 

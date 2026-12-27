@@ -1,30 +1,32 @@
-const admin = require('firebase-admin')
-const cors = require('cors')({
-    origin: true,
-  });
+const {initializeApp} = require('firebase-admin/app')
+const {getFirestore} = require('firebase-admin/firestore')
+const {onRequest} = require('firebase-functions/v2/https')
 
-admin.initializeApp()
+initializeApp()
 
-const db = admin.firestore()
+const db = getFirestore()
 
-const functions = require('firebase-functions');
-
-exports.getInvoiceById = functions.https.onRequest( (req,res) => {
-    return cors( req,res, () => {
-        if (!(req.body && req.body.id)) res.send().end()
+// Public on purpose: backs the shareable invoice link. Reached through the
+// /api/getInvoiceById rewrite in ../firebase.json.
+exports.getInvoiceByIdV2 = onRequest(
+    {
+        region: 'us-central1',
+        invoker: 'public',
+        cors: true,
+        memory: '256MiB',
+        timeoutSeconds: 60,
+        maxInstances: 10,
+        // Same identity the 1st gen function ran as
+        serviceAccount: 'encelerate-sys@appspot.gserviceaccount.com',
+    },
+    (req, res) => {
+        if (!(req.body && req.body.id)) return res.send()
         const {id} = req.body
-        db.collection('invoices').doc(id).get().then(doc => {
-            if (!doc.exists) return res.json({error: true, message: 'No invoice here!'}).end()
+        return db.collection('invoices').doc(id).get().then(doc => {
+            if (!doc.exists) return res.json({error: true, message: 'No invoice here!'})
             const data = doc.data()
             data.id = id
-            return res.json({error: false, data}).end()
+            return res.json({error: false, data})
         }).catch(error => res.json({error: true, message: error}))
-    })
-})
-
-// // Create and Deploy Your First Cloud Functions
-// // https://firebase.google.com/docs/functions/write-firebase-functions
-//
-// exports.helloWorld = functions.https.onRequest((request, response) => {
-//  response.send("Hello from Firebase!");
-// })
+    }
+)
