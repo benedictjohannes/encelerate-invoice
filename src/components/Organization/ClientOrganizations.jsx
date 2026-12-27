@@ -5,7 +5,7 @@ import 'react-dropzone-uploader/dist/styles.css';
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faEdit, faTrash, faCheckCircle, faTimes, faSpinner} from '@fortawesome/free-solid-svg-icons';
-import {navigate} from '@reach/router';
+import {useNavigate} from 'react-router-dom';
 
 import {useShallowSelector, actions, useDispatch, useSelector} from '../../redux';
 import useFirebase from '../../firebase';
@@ -119,6 +119,7 @@ const ClientListTable = ({clients, replaceClient, deleteClient, activeId}) => (
 );
 
 const ClientTableRow = ({client, setClient, deleteClient, activeId}) => {
+    const navigate = useNavigate();
     const [alias, setAlias] = useState(client.alias);
     const [editing, setEditing] = useState(false);
     const dispatch = useDispatch();

@@ -1,5 +1,5 @@
 import React from 'react'
-import {Link} from '@reach/router';
+import {Link, NavLink} from 'react-router-dom';
 import {Container, Navbar, Nav} from 'react-bootstrap'
 
 import {useAuthentication} from './LoginLogout'
@@ -26,10 +26,9 @@ const NavMenu = ({className}) => {
             restrict: true,
         },
     ];
-    const menuItemIsActive = ({isCurrent}) => (isCurrent ? {className: 'nav-link active'} : {});
     const menuItemsFilter = (item) => !item.restrict || loggedIn;
     const menuItemsMap = (item) => (
-        <Nav.Link key={item.link} as={Link} getProps={menuItemIsActive} to={item.link}>
+        <Nav.Link key={item.link} as={NavLink} end to={item.link}>
             {item.text}
         </Nav.Link>
     );

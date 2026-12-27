@@ -4,7 +4,7 @@ import {Container, Row, Col, Button, Nav} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCheckCircle, faTimes, faEdit, faTrash, faPlus} from '@fortawesome/free-solid-svg-icons';
 
-import {Link, navigate} from '@reach/router';
+import {Link, useNavigate, useParams} from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import ReactMde from 'react-mde';
 import 'react-mde/lib/styles/css/react-mde-all.css';
@@ -95,7 +95,8 @@ const fetchInvoice = async ({invoiceId, setInvoiceData, setLoading}) => {
     }
 };
 
-export const SingleInvoiceViewer = ({invoiceId}) => {
+export const SingleInvoiceViewer = () => {
+    const {invoiceId} = useParams();
     const [loading, setLoading] = useState(true);
     const [invoiceData, setInvoiceData] = useState(null);
     useEffect(() => {
@@ -144,6 +145,7 @@ export const SingleInvoiceViewer = ({invoiceId}) => {
 };
 
 const InvoiceEditor = ({cancelEditInvoice, editable = true}) => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const firebase = useFirebase();
     const activeOrganization = useShallowSelector((state) => state.activeOrganization);
@@ -171,7 +173,7 @@ const InvoiceEditor = ({cancelEditInvoice, editable = true}) => {
         navigate('/invoices');
         if (cancelEditInvoice) cancelEditInvoice();
         return setData;
-    }, [dispatch, firebase, currentInvoice, originalInvoice, cancelEditInvoice]);
+    }, [dispatch, firebase, currentInvoice, originalInvoice, cancelEditInvoice, navigate]);
     return (
         <V1
             currentInvoiceData={usedCurrentInvoiceData}

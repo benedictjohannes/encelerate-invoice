@@ -40,7 +40,7 @@ The emulators need Java. The hosting emulator serves `build/` and applies the `/
 
 The project utilize _no_ class based components, with all side-effects and states managed using [React Hooks](https://reactjs.org/docs/hooks-overview.html).
 
-It uses [Vite](https://vite.dev), [redux](https://redux.js.org), [react-redux](https://react-redux.js.org/) and [@reach-router](https://reach.tech/router), with [Bootstrap 4](https://getbootstrap.com/docs/4.0) and [react-bootsrap](https://react-bootstrap.github.io/) for _minimum_ styling. No testing is configured.
+It uses [Vite](https://vite.dev), [redux](https://redux.js.org), [react-redux](https://react-redux.js.org/) and [React Router](https://reactrouter.com), with [Bootstrap 4](https://getbootstrap.com/docs/4.0) and [react-bootsrap](https://react-bootstrap.github.io/) for _minimum_ styling. No testing is configured.
 
 Only the owner accounts named in `firestore.rules` and `storage.rules` can create or edit data; change them there if you fork this.
 

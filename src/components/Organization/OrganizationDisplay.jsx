@@ -12,7 +12,7 @@ import {Button} from 'react-bootstrap';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faTrash, faPlus} from '@fortawesome/free-solid-svg-icons';
 
-import {navigate} from '@reach/router';
+import {useNavigate, useParams} from 'react-router-dom';
 
 const seedData = {
     name: 'Your Organization Name',
@@ -29,7 +29,9 @@ Jakarta 12345`
     ]
 };
 
-const OrganizationDisplay = ({organizationId}) => {
+const OrganizationDisplay = () => {
+    const {organizationId} = useParams();
+    const navigate = useNavigate();
     const firebase = useFirebase();
     const dispatch = useDispatch();
     const session = useShallowSelector(state => state.session);

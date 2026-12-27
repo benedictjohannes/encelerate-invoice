@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import './App.scss';
 import useFirebase from './firebase';
 import {useDispatch, actions, useSelector} from './redux';
-import {Router} from '@reach/router';
+import {BrowserRouter, Routes, Route, Outlet} from 'react-router-dom';
 
 import NavMenu from './components/NavMenu';
 
@@ -14,10 +14,10 @@ import {OrganizationDisplay, OrganizationList, ClientOrganization, syncOrganizat
 
 
 
-const Layout = ({children}) => (
+const Layout = () => (
     <div>
         <NavMenu />
-        {children}
+        <Outlet />
     </div>
 );
 
@@ -42,20 +42,24 @@ const App = () => {
         return syncOrganizations({firebase, dispatch, session});
     }, [firebase, dispatch, session]);
     return (
-        <Router>
-            <Layout path='/'>
-                <Home path='/' />
-                <SingleInvoiceViewer path='/view_single_invoice/:invoiceId'/>
-                <NeedAuthentication path='/'>
-                    <ClientOrganization path='/clients' />
-                    <InvoiceList path='/invoices' />
-                    <InvoiceView path='/invoices/create' />
-                    <OrganizationList path='/organizations' />
-                    <OrganizationDisplay path='/organizations/create' />
-                    <OrganizationDisplay path='/organizations/manage/:organizationId' />
-                </NeedAuthentication>
-            </Layout>
-        </Router>
+        <BrowserRouter>
+            <Routes>
+                <Route element={<Layout />}>
+                    <Route index element={<Home />} />
+                    <Route path='view_single_invoice/:invoiceId' element={<SingleInvoiceViewer />} />
+                    <Route element={<NeedAuthentication />}>
+                        <Route path='clients' element={<ClientOrganization />} />
+                        <Route path='invoices' element={<InvoiceList />} />
+                        <Route path='invoices/create' element={<InvoiceView />} />
+                        <Route path='organizations' element={<OrganizationList />} />
+                        <Route path='organizations/create' element={<OrganizationDisplay />} />
+                        <Route path='organizations/manage/:organizationId' element={<OrganizationDisplay />} />
+                        {/* unknown URLs still ask visitors to sign in */}
+                        <Route path='*' element={null} />
+                    </Route>
+                </Route>
+            </Routes>
+        </BrowserRouter>
     );
 };
 

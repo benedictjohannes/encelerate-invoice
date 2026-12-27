@@ -1,7 +1,7 @@
 import React, {useState, useCallback, useEffect} from 'react';
 
 import {Container, Row, Col, Button, Nav} from 'react-bootstrap';
-import {navigate, Link} from '@reach/router';
+import {useNavigate, Link} from 'react-router-dom';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCheckCircle, faTimes, faEdit, faCopy, faEye, faArrowDown, faArrowUp, faLink} from '@fortawesome/free-solid-svg-icons';
 
@@ -13,6 +13,7 @@ import InvoiceEditor, {processTotalEntries} from './InvoiceV1';
 import {rpDisplay, dateToYyyyMmDd} from '../../helperFunctions';
 
 const InvoiceList = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const firebase = useFirebase();
     const session = useSelector(state => state.session);

@@ -3,6 +3,7 @@ import useFirebase from '../firebase';
 import {useDispatch, actions, useSelector} from '../redux';
 
 import {Form} from 'react-bootstrap';
+import {Outlet} from 'react-router-dom';
 import {Formik} from 'formik';
 import * as yup from 'yup';
 import {Button} from 'react-bootstrap';
@@ -362,9 +363,9 @@ export const LoginLogout = () => {
     );
 };
 
-const NeedAuthentication = ({children}) => {
+const NeedAuthentication = () => {
     const session = useSelector((state) => !!state.session);
-    if (session) return <> {children}</>;
+    if (session) return <Outlet />;
     return <LoginLogout />;
 };
 

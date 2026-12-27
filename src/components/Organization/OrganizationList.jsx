@@ -1,12 +1,13 @@
 import React from 'react';
 import {useShallowSelector, actions, useDispatch} from '../../redux';
-import {Link, navigate} from '@reach/router';
+import {Link, useNavigate} from 'react-router-dom';
 
 import 'react-dropzone-uploader/dist/styles.css';
 
 import {Container, Row, Col, Nav} from 'react-bootstrap';
 
 const OrganizationList = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const organizationList = useShallowSelector(state => state.organizations);
     const session = useShallowSelector(state => state.session);

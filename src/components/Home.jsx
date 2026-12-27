@@ -1,6 +1,6 @@
 import React from 'react';
 import {Container, Row, Col} from 'react-bootstrap';
-import {Link} from '@reach/router';
+import {Link} from 'react-router-dom';
 
 const Home = () => (
     <Container className='mt-3'>
