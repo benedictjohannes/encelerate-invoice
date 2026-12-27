@@ -138,7 +138,7 @@ export const SingleInvoiceViewer = ({invoiceId}) => {
                     </Col>
                 </Row>
             </Container>
-            <V1 editable={false} currentInvoiceData={invoiceData} />;
+            <V1 editable={false} currentInvoiceData={invoiceData} />
         </div>
     );
 };
