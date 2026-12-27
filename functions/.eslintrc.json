@@ -1,4 +1,7 @@
 {
+  // Stop here: don't inherit the React app's eslintConfig from ../package.json
+  "root": true,
+
   "parserOptions": {
     // Required for certain syntax usages
     "ecmaVersion": 2017
