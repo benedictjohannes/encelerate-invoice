@@ -62,7 +62,7 @@ const InvoiceList = () => {
     }
     const copyInvoiceLink = id => {
         navigator.clipboard
-            .writeText(`https://${process.env.REACT_APP_DOMAIN}/view_single_invoice/${id}`)
+            .writeText(`https://${import.meta.env.REACT_APP_DOMAIN}/view_single_invoice/${id}`)
             .then(_ => {})
             .catch(_ => {});
     };

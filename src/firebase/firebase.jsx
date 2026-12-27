@@ -1,19 +1,19 @@
 import React, {createContext, useContext} from 'react'
 
-import app from 'firebase/app';
-import 'firebase/auth';
-import 'firebase/firestore';
-import 'firebase/storage';
+import app from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import 'firebase/compat/firestore';
+import 'firebase/compat/storage';
 
 const firebaseConfig = {
-    apiKey: process.env.REACT_APP_API_KEY,
-    projectId: process.env.REACT_APP_PROJECT_ID,
-    authDomain: process.env.REACT_APP_AUTH_DOMAIN,
-    databaseURL: process.env.REACT_APP_DATABASE_URL,
-    storageBucket: process.env.REACT_APP_STORAGE_BUCKET,
-    messagingSenderId: process.env.REACT_APP_MESSAGING_SENDER_ID,
-    apiId: process.env.REACT_APP_API_ID,
-    measurementId: process.env.REACT_APP_MEASUREMENT_ID,
+    apiKey: import.meta.env.REACT_APP_API_KEY,
+    projectId: import.meta.env.REACT_APP_PROJECT_ID,
+    authDomain: import.meta.env.REACT_APP_AUTH_DOMAIN,
+    databaseURL: import.meta.env.REACT_APP_DATABASE_URL,
+    storageBucket: import.meta.env.REACT_APP_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.REACT_APP_MESSAGING_SENDER_ID,
+    apiId: import.meta.env.REACT_APP_API_ID,
+    measurementId: import.meta.env.REACT_APP_MEASUREMENT_ID,
   };
 
 class Firebase {
@@ -51,7 +51,7 @@ class Firebase {
 
     sendEmailVerification = () =>
     this.auth.currentUser.sendEmailVerification({
-        url: process.env.REACT_APP_CONFIRMATION_EMAIL_REDIRECT,
+        url: import.meta.env.REACT_APP_CONFIRMATION_EMAIL_REDIRECT,
     });
     
     passwordReset = email => this.auth.sendPasswordResetEmail(email);

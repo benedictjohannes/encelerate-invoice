@@ -2,7 +2,7 @@
 
 A simple invoicing app on Firebase. It powers <https://invoice.encelerate.com/>, which is live and working.
 
-> **Legacy code, pending a refresh.** The dependencies and tooling date from 2020 (Create React App 3, `node-sass` 4, Cloud Functions on Node 8). The deployed site keeps running, but building or deploying from this repository is not expected to work on current tooling until they are upgraded. Firebase no longer accepts Node 8 deploys.
+> **Partly modernized.** The frontend builds with Vite and Bun. The Cloud Function in `functions/` still targets Node 8, which Firebase no longer accepts for deploys; the already deployed function keeps running. React and the UI libraries are still at their 2020 major versions.
 
 This code started as the `encelerate` branch of [react-hook-redux-firebase-auth-firestore-invoice](https://github.com/benedictjohannes/react-hook-redux-firebase-auth-firestore-invoice), now archived. Its `master` branch holds the bare Firebase + React bootstrap.
 
@@ -13,13 +13,26 @@ This code started as the `encelerate` branch of [react-hook-redux-firebase-auth-
 - `firebase.json`, `.firebaserc`: Firebase hosting and project configuration
 - `firestore.rules`, `firestore.indexes.json`, `storage.rules`: security rules and indexes
 
+## Development
+
+Requires [Bun](https://bun.sh/) for packages and scripts, and Node for the Firebase CLI. Set up a `.env` file following `example.env`.
+
+```sh
+bun install
+bun run start     # dev server on port 3000
+bun run build     # production build into build/
+bun run preview   # serve the production build
+```
+
+Deploy with `firebase deploy --only hosting` after building, and rules with `firebase deploy --only firestore:rules,storage`.
+
 ## Project bootstrap
 
 The project utilize _no_ class based components, with all side-effects and states managed using [React Hooks](https://reactjs.org/docs/hooks-overview.html).
 
-The project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) with added [redux](https://redux.js.org), [react-redux](https://react-redux.js.org/), and [@reach-router](https://reach.tech/router) with [Bootstrap 4](https://getbootstrap.com/docs/4.0) and [react-bootsrap](https://react-bootstrap.github.io/) for _minimum_ styling. As such, `start`, `build` commands inherits from CRA. No testing is configured.
+It uses [Vite](https://vite.dev), [redux](https://redux.js.org), [react-redux](https://react-redux.js.org/) and [@reach-router](https://reach.tech/router), with [Bootstrap 4](https://getbootstrap.com/docs/4.0) and [react-bootsrap](https://react-bootstrap.github.io/) for _minimum_ styling. No testing is configured.
 
-To setup the connectivity with firebase, set up `.env` file following `example.env`.
+Only the owner accounts named in `firestore.rules` and `storage.rules` can create or edit data; change them there if you fork this.
 
 ## Invoice app
 

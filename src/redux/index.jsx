@@ -30,7 +30,7 @@ export const rootReducer = combineReducers(reducers);
 
 export const store = createStore(
     rootReducer,
-    process.env.NODE_ENV !== 'production' &&
+    import.meta.env.DEV &&
         window.__REDUX_DEVTOOLS_EXTENSION__ &&
         window.__REDUX_DEVTOOLS_EXTENSION__({trace: true, traceLimit: 50})
 );

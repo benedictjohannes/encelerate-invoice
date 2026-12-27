@@ -30,14 +30,8 @@ const SignUpForm = () => {
             .required('* password cannot be empty')
             .oneOf([yup.ref('pass1')], '* passwords do not match'),
     });
-    const signInGoogle = () =>
-        firebase.signInWithGoogle().then((authUser) => {
-            dispatch({type: actions.AUTH_USER_SET, payload: authUser});
-        });
-    const signInFacebook = () =>
-        firebase.signInWithFacebook().then((authUser) => {
-            dispatch({type: actions.AUTH_USER_SET, payload: authUser});
-        });
+    const signInGoogle = () => firebase.signInWithGoogle();
+    const signInFacebook = () => firebase.signInWithFacebook();
     return (
         <div className='signInOutForm border-primary'>
             <h1 className='text-center mb-4'>Sign Up</h1>
@@ -164,14 +158,8 @@ const SignInForm = () => {
             .required('* email address is required'),
         pass: yup.string().required('* password cannot be empty'),
     });
-    const signInGoogle = () =>
-        firebase.signInWithGoogle().then((authUser) => {
-            dispatch({type: actions.AUTH_USER_SET, payload: authUser});
-        });
-    const signInFacebook = () =>
-        firebase.signInWithFacebook().then((authUser) => {
-            dispatch({type: actions.AUTH_USER_SET, payload: authUser});
-        });
+    const signInGoogle = () => firebase.signInWithGoogle();
+    const signInFacebook = () => firebase.signInWithFacebook();
     return (
         <div className='signInOutForm border-primary'>
             <h1 className='text-center mb-4'>Sign In</h1>

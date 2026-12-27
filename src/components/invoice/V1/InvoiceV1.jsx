@@ -83,7 +83,7 @@ const fetchInvoice = async ({invoiceId, setInvoiceData, setLoading}) => {
     try {
         const fetchedRequest = await apiHandler(
             'POST',
-            `${process.env.REACT_APP_FUNCTION_PATH}`,
+            `${import.meta.env.REACT_APP_FUNCTION_PATH}`,
             JSON.stringify({id: invoiceId})
         );
         const {data} = fetchedRequest;
@@ -519,7 +519,7 @@ const V1 = ({
                                 <QRCode
                                     level='M'
                                     size={192}
-                                    value={`https://${process.env.REACT_APP_DOMAIN}/view_single_invoice/${currentInvoiceData.id}`}
+                                    value={`https://${import.meta.env.REACT_APP_DOMAIN}/view_single_invoice/${currentInvoiceData.id}`}
                                 />
                             </div>
                         </Col>

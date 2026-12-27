@@ -73,7 +73,7 @@ const OrganizationDisplay = ({organizationId}) => {
                 },
                 () => {
                     resolve(
-                        `https://storage.googleapis.com/${process.env.REACT_APP_IMAGE_FILES_DOMAIN}/${filename}`
+                        `https://storage.googleapis.com/${import.meta.env.REACT_APP_IMAGE_FILES_DOMAIN}/${filename}`
                     )
                 }
             );

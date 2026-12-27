@@ -1,4 +1,4 @@
-let server = `https://${process.env.REACT_APP_FUNCTION_DOMAIN}`;
+let server = `https://${import.meta.env.REACT_APP_FUNCTION_DOMAIN}`;
 
 async function apiHandler(method, address, body) {
     let reqAddress = server;
